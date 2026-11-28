@@ -1,5 +1,7 @@
 # transcriptyt-mcp
 
+[![frederic11/transcriptyt-mcp MCP server](https://glama.ai/mcp/servers/frederic11/transcriptyt-mcp/badges/score.svg)](https://glama.ai/mcp/servers/frederic11/transcriptyt-mcp)
+
 An [MCP](https://modelcontextprotocol.io) server for the [Transcriptyt](https://transcriptyt.com) API. It lets
 Claude Desktop, Claude Code, Cursor, VS Code, Windsurf and other MCP clients fetch YouTube transcripts, captions,
 video metadata and channel metadata as tools.
