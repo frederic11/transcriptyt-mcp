@@ -1,0 +1,19 @@
+README.md
+  s_4d896b720329b8::t_5ce68edde03d14 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f7ba36474d16dcb6880e04f7123e76f4272ae8b",
+  "prompts": {},
+  "sessions": {
+    "s_4d896b720329b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "151be34d-ac21-4ec0-9c45-4af591f899a9",
+        "model": "unknown"
+      },
+      "human_author": "unknown"
+    }
+  }
+}
