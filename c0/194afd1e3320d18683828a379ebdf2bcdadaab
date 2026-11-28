@@ -1,0 +1,21 @@
+.github/dependabot.yml
+  s_4d896b720329b8::t_fe05bcc595bd34 1-11
+glama.json
+  s_4d896b720329b8::t_d739be62c9d0b5 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c0194afd1e3320d18683828a379ebdf2bcdadaab",
+  "prompts": {},
+  "sessions": {
+    "s_4d896b720329b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "151be34d-ac21-4ec0-9c45-4af591f899a9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unknown"
+    }
+  }
+}
