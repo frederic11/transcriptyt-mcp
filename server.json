@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.frederic11/transcriptyt",
+  "title": "Transcriptyt",
+  "description": "YouTube transcripts, captions (text, JSON, SRT, WebVTT), video and channel metadata.",
+  "websiteUrl": "https://transcriptyt.com",
+  "repository": {
+    "url": "https://github.com/frederic11/transcriptyt-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "transcriptyt-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TRANSCRIPTYT_API_KEY",
+          "description": "Your Transcriptyt API key (create one at https://transcriptyt.com)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "TRANSCRIPTYT_API_URL",
+          "description": "API base URL; only change it for testing",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://api.transcriptyt.com"
+        }
+      ]
+    }
+  ]
+}

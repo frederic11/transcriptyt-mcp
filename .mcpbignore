@@ -1,0 +1,13 @@
+/src/
+/test/
+/coverage/
+/*.tgz
+/*.mcpb
+/tsconfig*.json
+/vitest.config.ts
+/server.json
+/CHANGELOG.md
+/PUBLISHING.md
+/.gitignore
+/.mcpbignore
+/package-lock.json

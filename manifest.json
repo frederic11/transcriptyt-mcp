@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "transcriptyt",
+  "display_name": "Transcriptyt: YouTube transcripts",
+  "version": "0.1.0",
+  "description": "Fetch YouTube transcripts, captions, video and channel metadata through the Transcriptyt API.",
+  "long_description": "Gives Claude four read-only tools backed by the Transcriptyt API (https://transcriptyt.com): get_transcript (plain text, JSON, SRT or WebVTT, with language and manual/auto-generated selection), list_transcripts, get_video_metadata and get_channel_metadata. Requires a Transcriptyt API key; each tool call counts as one request against your plan.",
+  "author": {
+    "name": "Transcriptyt",
+    "url": "https://transcriptyt.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frederic11/transcriptyt-mcp"
+  },
+  "homepage": "https://transcriptyt.com",
+  "documentation": "https://transcriptyt.com/docs",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "TRANSCRIPTYT_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_transcript",
+      "description": "Fetch a YouTube video's transcript as text, JSON, SRT or WebVTT"
+    },
+    {
+      "name": "list_transcripts",
+      "description": "List the transcript languages available for a video"
+    },
+    {
+      "name": "get_video_metadata",
+      "description": "Get a video's title, channel, length, views, publish date and description"
+    },
+    {
+      "name": "get_channel_metadata",
+      "description": "Get a channel's name, handle, subscriber count, video count and description"
+    }
+  ],
+  "keywords": [
+    "youtube",
+    "transcript",
+    "captions",
+    "subtitles",
+    "video"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://transcriptyt.com/privacy"
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Transcriptyt API key",
+      "description": "Create a key in your dashboard at https://transcriptyt.com",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
