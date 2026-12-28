@@ -91,7 +91,7 @@ describe("stdio server", () => {
     try {
       expect(client.getServerVersion()?.name).toBe("transcriptyt");
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(4);
+      expect(tools).toHaveLength(5);
 
       const result = (await client.callTool({
         name: "get_transcript",
@@ -123,6 +123,7 @@ describe("stdio server", () => {
         "get_transcript",
         "get_video_metadata",
         "list_transcripts",
+        "translate_transcript",
       ]);
       const result = (await client.callTool({ name: "get_video_metadata", arguments: { video: "dQw4w9WgXcQ" } })) as CallToolResult;
       expect(result.isError).toBe(true);

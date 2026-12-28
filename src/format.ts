@@ -17,6 +17,11 @@ export interface TranscriptResponse {
   snippets: Snippet[];
 }
 
+export interface TranslatedTranscriptResponse extends TranscriptResponse {
+  source_language: string;
+  source_language_code: string;
+}
+
 export interface TranscriptListResponse {
   video_id: string;
   transcripts: Array<{
@@ -104,10 +109,21 @@ export function transcriptHeader(t: TranscriptResponse): string {
   );
 }
 
+export function translationHeader(t: TranslatedTranscriptResponse): string {
+  const last = t.snippets[t.snippets.length - 1];
+  const length = last ? `, ${t.snippets.length} snippets, ends at ${duration(last.start + Math.max(0, last.duration))}` : ", empty";
+  return (
+    `Transcript of video ${t.video_id} | ${t.language} (${t.language_code}) | machine translation from ` +
+    `${t.source_language} (${t.source_language_code})${length}`
+  );
+}
+
 export interface Truncated {
   body: string;
   note?: string;
 }
+
+const AGAIN = "get_transcript again with the same video, languages and type";
 
 function cutNote(shown: number, total: number, resume: string): string {
   return (
@@ -119,7 +135,7 @@ function cutNote(shown: number, total: number, resume: string): string {
 /**
  * Text format: whole lines up to maxChars. The note says where to resume with start_seconds.
  */
-export function truncateTextSnippets(snippets: Snippet[], maxChars: number): Truncated {
+export function truncateTextSnippets(snippets: Snippet[], maxChars: number, again = AGAIN): Truncated {
   const lines = snippets.map(snippetLine);
   const full = lines.join("\n");
   if (full.length <= maxChars) return { body: full };
@@ -133,7 +149,7 @@ export function truncateTextSnippets(snippets: Snippet[], maxChars: number): Tru
   }
   const next = snippets[count]!;
   const resume =
-    `The rest starts at ${textTimestamp(next.start)}: call get_transcript again with the same video, languages and type ` +
+    `The rest starts at ${textTimestamp(next.start)}: call ${again} ` +
     `and start_seconds=${next.start} to read on, or with a larger max_characters.`;
   return { body: lines.slice(0, count).join("\n"), note: cutNote(used, full.length, resume) };
 }
@@ -141,7 +157,7 @@ export function truncateTextSnippets(snippets: Snippet[], maxChars: number): Tru
 /**
  * JSON format: the response with as many whole snippets as fit in maxChars, so it stays valid JSON.
  */
-export function truncateJson(t: TranscriptResponse, maxChars: number): Truncated {
+export function truncateJson(t: TranscriptResponse, maxChars: number, again = AGAIN): Truncated {
   const full = JSON.stringify(t);
   if (full.length <= maxChars) return { body: full };
   const base = JSON.stringify({ ...t, snippets: [] }).length;
@@ -156,7 +172,7 @@ export function truncateJson(t: TranscriptResponse, maxChars: number): Truncated
   const body = JSON.stringify({ ...t, snippets: t.snippets.slice(0, count) });
   const next = t.snippets[count]!;
   const resume =
-    `${count} of ${t.snippets.length} snippets included. Call get_transcript again with start_seconds=${next.start} ` +
+    `${count} of ${t.snippets.length} snippets included. Call ${again} and start_seconds=${next.start} ` +
     `to get the snippets from ${textTimestamp(next.start)} on, or use a larger max_characters.`;
   return { body, note: cutNote(body.length, full.length, resume) };
 }
@@ -194,7 +210,8 @@ export function renderTranscriptList(list: TranscriptListResponse): string {
     `Video ${list.video_id} has ${list.transcripts.length} transcript${list.transcripts.length === 1 ? "" : "s"} ` +
     "(language_code: name | type | translation):\n" +
     lines.join("\n") +
-    '\nPass a language_code in get_transcript\'s languages; use type "manual" or "generated" to pick one kind.'
+    '\nPass a language_code in get_transcript\'s languages; use type "manual" or "generated" to pick one kind. ' +
+    "For a language that isn't listed, use translate_transcript."
   );
 }
 

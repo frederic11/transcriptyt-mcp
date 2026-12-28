@@ -19,7 +19,7 @@ function mockReply(r: Parameters<typeof reply>[0]): FetchMock {
 }
 
 describe("tool listing", () => {
-  it("lists the four read-only tools", async () => {
+  it("lists the five read-only tools", async () => {
     const s = await setup(mockReply({ body: {} }));
     const { tools } = await s.client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
@@ -27,6 +27,7 @@ describe("tool listing", () => {
       "get_transcript",
       "get_video_metadata",
       "list_transcripts",
+      "translate_transcript",
     ]);
     for (const tool of tools) {
       expect(tool.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: true, idempotentHint: true });
@@ -191,6 +192,50 @@ describe("get_transcript", () => {
   });
 });
 
+describe("translate_transcript", () => {
+  const TRANSLATED = { ...TRANSCRIPT, is_generated: true, source_language: "French (auto-generated)", source_language_code: "fr", is_translated: true };
+  const args = { video: "https://youtu.be/dQw4w9WgXcQ", target_language: "en" };
+
+  it("names both languages and leaves the source to the API", async () => {
+    const fetchMock = mockReply({ body: TRANSLATED });
+    const s = await setup(fetchMock);
+    const result = await s.call("translate_transcript", args);
+    const { url, init } = lastRequest(fetchMock);
+    expect(url).toBe(`${API_URL}/api/v1/transcript/translate`);
+    expect(JSON.parse(String(init.body))).toEqual({ video_id: "dQw4w9WgXcQ", target_language: "en", format: "json" });
+    expect(textOf(result)).toMatch(
+      /^Transcript of video dQw4w9WgXcQ \| English \(en\) \| machine translation from French \(auto-generated\) \(fr\), 3 snippets, ends at 0:31\n\n\[00:00:18\.640\] We're/,
+    );
+  });
+
+  it("passes the source languages and returns subtitle files as they are", async () => {
+    const fetchMock = mockReply({ text: "1\n00:00:01,000 --> 00:00:02,000\nhello" });
+    const s = await setup(fetchMock);
+    const result = await s.call("translate_transcript", { ...args, source_languages: ["fr"], format: "srt" });
+    expect(JSON.parse(String(lastRequest(fetchMock).init.body))).toMatchObject({ source_languages: ["fr"], format: "srt" });
+    expect(textOf(result)).toBe("1\n00:00:01,000 --> 00:00:02,000\nhello");
+  });
+
+  it.each(["text", "json"])("says how to read on when %s output is cut", async (format) => {
+    const snippets = Array.from({ length: 100 }, (_, i) => ({ text: "x".repeat(50), start: i, duration: 1 }));
+    const s = await setup(mockReply({ body: { ...TRANSLATED, snippets } }));
+    const text = textOf(await s.call("translate_transcript", { ...args, format, max_characters: 1000 }));
+    expect(text).toMatch(/translate_transcript again with the same video and languages and start_seconds=\d+/);
+    expect(text).not.toContain("get_transcript");
+  });
+
+  it.each([
+    ["NotFound", 404, /isn't switched on/],
+    ["UnsupportedLanguage", 400, /Translation is available into: de, en/],
+    ["TranslationFailed", 502, /translation could not be completed/],
+  ])("explains %s", async (code, status, pattern) => {
+    const s = await setup(mockReply({ status, body: errorBody(code, "Translation is available into: de, en") }));
+    const result = await s.call("translate_transcript", args);
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).toMatch(pattern);
+  });
+});
+
 describe("list_transcripts", () => {
   it("lists languages, manual first, from the 11-character ID", async () => {
     const fetchMock = mockReply({
@@ -303,6 +348,7 @@ describe("missing API key", () => {
   it.each([
     ["get_transcript", { video: "dQw4w9WgXcQ" }],
     ["list_transcripts", { video: "dQw4w9WgXcQ" }],
+    ["translate_transcript", { video: "dQw4w9WgXcQ", target_language: "en" }],
     ["get_video_metadata", { video: "dQw4w9WgXcQ" }],
     ["get_channel_metadata", { channel: "@RickAstleyYT" }],
   ])("%s explains how to set TRANSCRIPTYT_API_KEY", async (name, args) => {
@@ -330,7 +376,7 @@ function errorBody(error: string, message: string, upgrade_url: string | null = 
 describe("error mapping", () => {
   const cases: Array<[string, Parameters<typeof reply>[0], RegExp[]]> = [
     ["401", { status: 401, body: errorBody("Unauthorized", "API key not found") }, [/rejected the API key \(401 Unauthorized\)/, /TRANSCRIPTYT_API_KEY/, /API key not found/]],
-    ["404 NoTranscriptFound", { status: 404, body: errorBody("NoTranscriptFound", "No transcript") }, [/list_transcripts/, /type "any"/]],
+    ["404 NoTranscriptFound", { status: 404, body: errorBody("NoTranscriptFound", "No transcript") }, [/list_transcripts/, /type "any"/, /translate_transcript/]],
     ["404 VideoUnavailable", { status: 404, body: errorBody("VideoUnavailable", "gone") }, [/not found or is no longer available/, /private, deleted/]],
     ["404 ChannelNotFound", { status: 404, body: errorBody("ChannelNotFound", "Channel not found.") }, [/channel was not found/]],
     ["403 TranscriptsDisabled", { status: 403, body: errorBody("TranscriptsDisabled", "disabled") }, [/disabled transcripts/, /get_video_metadata/]],

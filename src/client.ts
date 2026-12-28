@@ -108,7 +108,7 @@ export class TranscriptytClient {
     } catch (error) {
       throw this.networkError(error);
     }
-    if (!response.ok) throw this.httpError(response, text);
+    if (!response.ok) throw this.httpError(response, text, path);
     return { text, contentType: response.headers.get("content-type") ?? "" };
   }
 
@@ -135,7 +135,7 @@ export class TranscriptytClient {
     );
   }
 
-  private httpError(response: Response, text: string): ApiError {
+  private httpError(response: Response, text: string, path: string): ApiError {
     const status = response.status;
     let body: ErrorBody = {};
     try {
@@ -165,7 +165,8 @@ export class TranscriptytClient {
         message =
           `No transcript matches the requested languages/type (${label}). ` +
           "Call list_transcripts for this video to see which languages exist (manual and auto-generated), " +
-          'then retry get_transcript with one of those language codes, or with type "any".';
+          'then retry get_transcript with one of those language codes, or with type "any". ' +
+          "To read the video in a language it has no captions in, call translate_transcript.";
         break;
       case status === 404 && code === "VideoUnavailable":
         message =
@@ -214,6 +215,14 @@ export class TranscriptytClient {
           (retryAfter !== undefined
             ? ` Retry after ${formatSeconds(retryAfter)} (Retry-After: ${retryAfter}).`
             : " Retry in a minute.");
+        break;
+      case status === 404 && code === "NotFound" && path.startsWith("/api/v1/transcript/translate"):
+        message =
+          `Translation isn't switched on at this Transcriptyt API (${label}). Don't retry; ` +
+          "get_transcript still returns the original captions.";
+        break;
+      case code === "TranslationFailed":
+        message = `The translation could not be completed (${label}).${said} Retry once.`;
         break;
       case status === 502:
         message = `YouTube returned an error the API couldn't handle (${label}).${said} Retry once.`;

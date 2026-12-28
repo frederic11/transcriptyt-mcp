@@ -27,6 +27,7 @@ describe("release metadata", () => {
       "get_transcript",
       "get_video_metadata",
       "list_transcripts",
+      "translate_transcript",
     ]);
   });
 });

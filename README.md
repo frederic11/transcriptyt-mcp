@@ -8,6 +8,7 @@ video metadata and channel metadata as tools.
 
 - **Transcripts** in plain text (compact, the default), JSON with timestamps, SRT or WebVTT
 - **Language priority** (`["de", "en"]`) and manual vs auto-generated selection
+- **Translation** of a transcript into another language, with the original timestamps
 - **Long videos** are cut at a whole line with a note saying how to read on, so a 3-hour video doesn't flood the context
 - **Video and channel metadata** without a Google Cloud project or YouTube Data API quota
 - Read-only, runs locally over stdio, depends only on the official MCP SDK and zod
@@ -137,6 +138,18 @@ own text format, so the header costs no extra request. `json` returns the API's 
 
 Every call fetches the whole transcript from the API and counts as one request, including calls with
 `start_seconds`; the cutting happens locally.
+
+### `translate_transcript`
+
+The transcript in a language the video has no captions in: a machine translation with the original timestamps.
+
+| Parameter          | Default             | Description                                                              |
+| ------------------ | ------------------- | ------------------------------------------------------------------------ |
+| `video`            | required            | 11-character video ID or a YouTube URL, as above                         |
+| `target_language`  | required            | Language to translate into. One that isn't offered returns those that are |
+| `source_languages` | the spoken language | Caption languages to translate from, in priority order                   |
+
+`format`, `max_characters` and `start_seconds` work as in `get_transcript`.
 
 ### `list_transcripts`
 

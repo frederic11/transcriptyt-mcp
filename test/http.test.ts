@@ -68,7 +68,7 @@ describe("hosted server", () => {
       requestInit: { headers: { Authorization: `Bearer ${bearer}` } },
     }));
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(4);
+    expect(tools).toHaveLength(5);
     for (const tool of tools) expect(tool.annotations).toMatchObject({ title: expect.any(String), readOnlyHint: true });
     const result = await client.callTool({ name: "get_transcript", arguments: { video: "dQw4w9WgXcQ" } });
     expect(JSON.stringify(result.content)).toContain("no strangers to love");

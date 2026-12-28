@@ -5,7 +5,7 @@
   "display_name": "Transcriptyt: YouTube transcripts",
   "version": "0.1.0",
   "description": "Fetch YouTube transcripts, captions, video and channel metadata through the Transcriptyt API.",
-  "long_description": "Gives Claude four read-only tools backed by the Transcriptyt API (https://transcriptyt.com): get_transcript (plain text, JSON, SRT or WebVTT, with language and manual/auto-generated selection), list_transcripts, get_video_metadata and get_channel_metadata. Requires a Transcriptyt API key; each tool call counts as one request against your plan.",
+  "long_description": "Gives Claude five read-only tools backed by the Transcriptyt API (https://transcriptyt.com): get_transcript (plain text, JSON, SRT or WebVTT, with language and manual/auto-generated selection), translate_transcript, list_transcripts, get_video_metadata and get_channel_metadata. Requires a Transcriptyt API key; each tool call counts as one request against your plan.",
   "author": {
     "name": "Transcriptyt",
     "url": "https://transcriptyt.com"
@@ -33,6 +33,10 @@
     {
       "name": "get_transcript",
       "description": "Fetch a YouTube video's transcript as text, JSON, SRT or WebVTT"
+    },
+    {
+      "name": "translate_transcript",
+      "description": "Translate a video's transcript into another language, keeping the timestamps"
     },
     {
       "name": "list_transcripts",
