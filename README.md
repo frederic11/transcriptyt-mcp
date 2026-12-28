@@ -16,7 +16,7 @@ video metadata and channel metadata as tools.
 ## Get an API key
 
 Transcriptyt is a hosted, paid API with a free plan. Sign up at [transcriptyt.com](https://transcriptyt.com), then
-create an API key in your dashboard. Every tool call is one API request against your plan; see
+create an API key in your dashboard. A translation counts as 5 requests against your plan, every other tool call as one; see
 [transcriptyt.com/pricing](https://transcriptyt.com/pricing) for plans and limits.
 
 ## Install
@@ -142,6 +142,7 @@ Every call fetches the whole transcript from the API and counts as one request, 
 ### `translate_transcript`
 
 The transcript in a language the video has no captions in: a machine translation with the original timestamps.
+Each call counts as 5 requests, including calls with `start_seconds`.
 
 | Parameter          | Default             | Description                                                              |
 | ------------------ | ------------------- | ------------------------------------------------------------------------ |

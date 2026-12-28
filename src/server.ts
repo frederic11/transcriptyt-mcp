@@ -133,8 +133,8 @@ export function createServer(options: ServerOptions): McpServer {
         "Tools for YouTube transcripts and metadata via the Transcriptyt API. Use get_transcript to read what is said " +
         "in a video (plain text by default), translate_transcript to read it in a language it has no captions in, " +
         "list_transcripts to see which caption languages exist, get_video_metadata " +
-        "for title/channel/length/views/description, and get_channel_metadata for a channel. Every call counts as " +
-        "one request against the user's Transcriptyt plan, so don't repeat calls needlessly.",
+        "for title/channel/length/views/description, and get_channel_metadata for a channel. A translation counts as " +
+        "5 requests against the user's Transcriptyt plan and every other call as one, so don't repeat calls needlessly.",
     },
   );
 
@@ -230,7 +230,8 @@ export function createServer(options: ServerOptions): McpServer {
         "user asks for a translation. If the video already has captions in that language, get_transcript is better. " +
         "Output formats and cutting work as in get_transcript; the header line names the language translated from. " +
         "Not every language is offered; the error for one that isn't lists those that are. A long video can take over a minute. " +
-        "Each call (including one with start_seconds) counts as one request against the user's plan.",
+        "Each call (including one with start_seconds) counts as 5 requests against the user's plan, so prefer a large " +
+        "max_characters to reading on in parts.",
       inputSchema: {
         video: videoParam,
         target_language: z
