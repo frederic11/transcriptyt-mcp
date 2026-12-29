@@ -11,7 +11,20 @@ video metadata and channel metadata as tools.
 - **Translation** of a transcript into another language, with the original timestamps
 - **Long videos** are cut at a whole line with a note saying how to read on, so a 3-hour video doesn't flood the context
 - **Video and channel metadata** without a Google Cloud project or YouTube Data API quota
-- Read-only, runs locally over stdio, depends only on the official MCP SDK and zod
+- Read-only. Use the hosted server and sign in, or run it on your own machine over stdio
+
+## Connect by signing in
+
+The hosted server needs no installation and no API key. Its address is `https://mcp.transcriptyt.com/mcp`.
+
+- **Claude** (web and desktop): Settings → Connectors → Add custom connector, then paste the address.
+- **Claude Code**: `claude mcp add --transport http transcriptyt https://mcp.transcriptyt.com/mcp`, then run `/mcp`
+  to sign in.
+- **Cursor**: `{ "mcpServers": { "transcriptyt": { "url": "https://mcp.transcriptyt.com/mcp" } } }`
+- **VS Code**: `{ "servers": { "transcriptyt": { "type": "http", "url": "https://mcp.transcriptyt.com/mcp" } } }`
+
+Sign in with your Transcriptyt account when asked. Requests count against your plan as usual. The rest of this page is
+about running the server yourself.
 
 ## Get an API key
 

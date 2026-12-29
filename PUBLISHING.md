@@ -79,7 +79,7 @@ To build a one-click bundle, pack from a clean copy with production dependencies
 npm run build
 rm -rf /tmp/tyt-mcpb && mkdir /tmp/tyt-mcpb
 cp -r dist manifest.json package.json package-lock.json .mcpbignore README.md LICENSE /tmp/tyt-mcpb/
-(cd /tmp/tyt-mcpb && npm ci --omit=dev --ignore-scripts && npx -y @anthropic-ai/mcpb pack . transcriptyt-0.1.0.mcpb)
+(cd /tmp/tyt-mcpb && npm ci --omit=dev --ignore-scripts && npx -y @anthropic-ai/mcpb pack . transcriptyt-0.2.0.mcpb)
 ```
 
 Attach the `.mcpb` to a GitHub release. To list it in the registry too, add a second `packages` entry with

@@ -1,7 +1,7 @@
 # Hosted server
 
 `src/http.ts` serves the same tools over Streamable HTTP, so people connect by signing in
-instead of pasting a key. It is not live yet. The npm package and `TRANSCRIPTYT_API_KEY`
+instead of pasting a key. It is live at `https://mcp.transcriptyt.com/mcp`. The npm package and `TRANSCRIPTYT_API_KEY`
 don't change.
 
 ## How it works
@@ -30,7 +30,7 @@ don't change.
 2. API: set `MCP_RESOURCE_URL` and `CLERK_ISSUER` to the same values and deploy it.
 3. Deploy this repository's `Dockerfile` at the URL. Health check: `/health`.
 4. Run `clerk agents mcp check <url>`, then connect Claude, ChatGPT, Cursor and VS Code.
-5. Add this to `server.json` and publish it to the MCP registry:
+5. `server.json` lists the address; publish it to the MCP registry:
 
    ```json
    "remotes": [{ "type": "streamable-http", "url": "https://mcp.transcriptyt.com/mcp" }]

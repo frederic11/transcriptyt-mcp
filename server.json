@@ -2,19 +2,25 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.frederic11/transcriptyt",
   "title": "Transcriptyt",
-  "description": "YouTube transcripts, captions (text, JSON, SRT, WebVTT), video and channel metadata.",
+  "description": "YouTube transcripts, translations, captions (text, SRT, WebVTT), video and channel metadata.",
   "websiteUrl": "https://transcriptyt.com",
   "repository": {
     "url": "https://github.com/frederic11/transcriptyt-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.transcriptyt.com/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "transcriptyt-mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
